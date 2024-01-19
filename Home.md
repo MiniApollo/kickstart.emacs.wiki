@@ -34,3 +34,46 @@ My recommendation is Eglot!
     ;; if you are ivy user
     (use-package lsp-ivy :commands lsp-ivy-workspace-symbol)
 ```
+## <samp>Advanced example</samp>
+```emacs-lisp
+    (use-package lsp-mode
+      :custom
+      (lsp-completion-provider :none) ;; we use Corfu!
+      :init
+      (defun my/lsp-mode-setup-completion ()
+        (setf (alist-get 'styles (alist-get 'lsp-capf completion-category-defaults))
+              '(flex))) ;; Configure flex (corfu)
+      :init
+      ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
+      (setq lsp-keymap-prefix "C-c l")
+      ;; Disable unneeded features
+      (setq lsp-lens-enable nil) ;; Disable references count 
+      (setq lsp-headerline-breadcrumb-enable nil) ;; Disable Header line
+      (setq lsp-ui-sideline-show-code-actions nil) ;; Hide right side code actions
+      (setq lsp-ui-sideline-show-hover nil) ;; Hide right hover symbols
+      (setq lsp-modeline-code-actions-enable nil) ;; Disable modeline code actions
+      (setq lsp-eldoc-enable-hover nil) ;; Disable eldoc (echo area info)
+      (setq lsp-modeline-diagnostics-enable nil) ;; Disable Modeline diagnostic status
+      (setq lsp-signature-auto-activate nil) ;; Disable Signature help you could manually request them via `lsp-signature-activate`
+      (setq lsp-completion-show-detail nil) ;; Disable Completion item detail
+      :hook (;; Automatic Language Modes
+             (prog-mode . lsp)
+             (lsp-completion-mode . my/lsp-mode-setup-completion) ;; corfu completion
+             ;; if you want which-key integration
+             (lsp-mode . lsp-enable-which-key-integration))
+      :commands lsp)
+    ;; optionally
+    (use-package lsp-ui 
+      :commands lsp-ui-mode)
+    ;; if you are ivy user
+    (use-package lsp-ivy :commands lsp-ivy-workspace-symbol)
+
+```
+## <samp>Flycheck</samp>
+Modern on-the-fly syntax checking extension. Recommended for lsp-mode.
+```emacs-lisp
+    (use-package flycheck
+      :diminish
+      :init (global-flycheck-mode))
+
+```
