@@ -77,3 +77,35 @@ Modern on-the-fly syntax checking extension. Recommended for lsp-mode.
       :init (global-flycheck-mode))
 
 ```
+
+## <samp>Ivy and Counsel</samp>
+Ivy: A completion “framework” that enhances the interface and adds special commands that provide a lot of additional behavior. <br>
+Ivy-rich: Allows us to add descriptions alongside commands in M-x. <br>
+Counsel: Collection of Ivy-enhanced versions of common Emacs commands. <br>
+
+We don't use it, because it has its own completion engine on top of Emacs. <br>
+Alternative to Vertico, Marginalia, Consult.
+
+```emacs-lisp
+(use-package ivy
+  :bind
+  (("C-c C-r" . ivy-resume) ;; Resumes the last Ivy-based completion.
+   ("C-x B" . ivy-switch-buffer-other-window))
+  :diminish
+  :custom
+  (setq ivy-use-virtual-buffers t)
+  (setq ivy-count-format "(%d/%d) ")
+  (setq enable-recursive-minibuffers t)
+  :config
+  (ivy-mode))
+
+(use-package ivy-rich ;; This gets us descriptions in M-x.
+  :init (ivy-rich-mode 1))
+
+(use-package nerd-icons-ivy-rich ;; Adds icons to M-x.
+  :init (nerd-icons-ivy-rich-mode 1))
+
+(use-package counsel
+  :diminish
+  :config (counsel-mode))
+```
