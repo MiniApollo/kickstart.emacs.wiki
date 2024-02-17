@@ -39,23 +39,23 @@ My recommendation is Eglot!
     (use-package lsp-mode
       :custom
       (lsp-completion-provider :none) ;; we use Corfu!
+      ;; Disable unneeded features
+      (lsp-lens-enable nil) ;; Disable references count 
+      (lsp-headerline-breadcrumb-enable nil) ;; Disable Header line
+      (lsp-ui-sideline-show-code-actions nil) ;; Hide right side code actions
+      (lsp-ui-sideline-show-hover nil) ;; Hide right hover symbols
+      (lsp-modeline-code-actions-enable nil) ;; Disable modeline code actions
+      (lsp-eldoc-enable-hover nil) ;; Disable eldoc (echo area info)
+      (lsp-modeline-diagnostics-enable nil) ;; Disable Modeline diagnostic status
+      (lsp-signature-auto-activate nil) ;; Disable Signature help you could manually request them via `lsp-signature-activate`
+      (lsp-completion-show-detail nil) ;; Disable Completion item detail
       :init
+      ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
+      (lsp-keymap-prefix "C-c l")
       (defun my/lsp-mode-setup-completion ()
         (setf (alist-get 'styles (alist-get 'lsp-capf completion-category-defaults))
               '(flex))) ;; Configure flex (corfu)
-      :init
-      ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
-      (setq lsp-keymap-prefix "C-c l")
-      ;; Disable unneeded features
-      (setq lsp-lens-enable nil) ;; Disable references count 
-      (setq lsp-headerline-breadcrumb-enable nil) ;; Disable Header line
-      (setq lsp-ui-sideline-show-code-actions nil) ;; Hide right side code actions
-      (setq lsp-ui-sideline-show-hover nil) ;; Hide right hover symbols
-      (setq lsp-modeline-code-actions-enable nil) ;; Disable modeline code actions
-      (setq lsp-eldoc-enable-hover nil) ;; Disable eldoc (echo area info)
-      (setq lsp-modeline-diagnostics-enable nil) ;; Disable Modeline diagnostic status
-      (setq lsp-signature-auto-activate nil) ;; Disable Signature help you could manually request them via `lsp-signature-activate`
-      (setq lsp-completion-show-detail nil) ;; Disable Completion item detail
+      
       :hook (;; Automatic Language Modes
              (prog-mode . lsp)
              (lsp-completion-mode . my/lsp-mode-setup-completion) ;; corfu completion
@@ -93,9 +93,9 @@ Alternative to Vertico, Marginalia, Consult.
    ("C-x B" . ivy-switch-buffer-other-window))
   :diminish
   :custom
-  (setq ivy-use-virtual-buffers t)
-  (setq ivy-count-format "(%d/%d) ")
-  (setq enable-recursive-minibuffers t)
+  (ivy-use-virtual-buffers t)
+  (ivy-count-format "(%d/%d) ")
+  (enable-recursive-minibuffers t)
   :config
   (ivy-mode))
 
